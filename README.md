@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Beerly Web
 
-## Getting Started
+Beerly Web is the React/Next.js browser version of Beerly. It includes account creation and sign-in, a searchable Copenhagen bar map, bar and beer reviews, and profile settings.
 
-First, run the development server:
+## Run locally
+
+The NestJS backend uses port `3000` by default. Start it, then start Beerly Web on port `3001`:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3001](http://localhost:3001). Next.js forwards `/api/*` requests to `http://localhost:3000/*`, so the browser does not need cross-origin API access.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If the backend is hosted elsewhere, set `BEERLY_API_URL` to its origin before starting Next.js:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+BEERLY_API_URL=https://your-api.example.com npm run dev
+```
 
-## Learn More
+The map uses OpenStreetMap tiles. Adding a bar looks up its address with OpenStreetMap's Nominatim service.
 
-To learn more about Next.js, take a look at the following resources:
+Nearby bar and pub pins are loaded from Geoapify Places. Set `NEXT_PUBLIC_GEOAPIFY_TOKEN` before starting or building the app to enable them; restrict the public key to your web domains in Geoapify. Without the key, Beerly bars, prices, search, and location controls continue to work, but external nearby-place pins are disabled.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Both review forms let users choose a bar or add a missing one. Users can add existing catalog beers and serving sizes to bars they created; creating new beer or serving catalog entries remains an admin task.
