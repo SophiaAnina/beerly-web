@@ -1,9 +1,5 @@
-import Image from "next/image";
+import AdminApp from '@/components/AdminApp';
 
 export default function Home() {
-  return (
-    <div>
-      <input type="text" />
-    </div>
-  );
+  return <AdminApp />;
 }
