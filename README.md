@@ -1,12 +1,13 @@
 # Beerly Web
 
-Beerly Web is the React/Next.js browser version of Beerly. It includes account creation and sign-in, a searchable Copenhagen bar map, bar and beer reviews, and profile settings.
+Beerly Web is the administrator frontend for managing Beerly catalog and bar data. It uses the same NestJS backend as the Beerly user app and requires an administrator account.
 
 ## Run locally
 
 The NestJS backend uses port `3000` by default. Start it, then start Beerly Web on port `3001`:
 
 ```bash
+cd beerly-web
 npm run dev
 ```
 
@@ -18,8 +19,6 @@ If the backend is hosted elsewhere, set `BEERLY_API_URL` to its origin before st
 BEERLY_API_URL=https://your-api.example.com npm run dev
 ```
 
-The map uses OpenStreetMap tiles. Adding a bar looks up its address with OpenStreetMap's Nominatim service.
+The admin home is organized into Beer data and Bar data. Changes are staged in the selected table and are sent to the backend only when **Save changes** is clicked.
 
-Nearby bar and pub pins are loaded from Geoapify Places. Set `NEXT_PUBLIC_GEOAPIFY_TOKEN` before starting or building the app to enable them; restrict the public key to your web domains in Geoapify. Without the key, Beerly bars, prices, search, and location controls continue to work, but external nearby-place pins are disabled.
-
-Both review forms let users choose a bar or add a missing one. Users can add existing catalog beers and serving sizes to bars they created; creating new beer or serving catalog entries remains an admin task.
+Catalog records support add/edit/delete. Deletes are rejected when a record is still referenced by beers, bar offerings, or bars. Bars created by users cannot be edited or deleted by admins. New bar creation saves its core details; atmosphere and characteristic associations can be assigned after creation.
